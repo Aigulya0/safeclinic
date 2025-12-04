@@ -1,0 +1,9 @@
+{% extends "clinic/base.html" %}
+{% block content %}
+  <h2>{% if object %}Редактировать врача{% else %}Добавить врача{% endif %}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Сохранить</button>
+  </form>
+{% endblock %}

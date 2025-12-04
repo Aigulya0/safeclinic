@@ -1,0 +1,16 @@
+{% extends "clinic/base.html" %}
+{% block content %}
+  <div class="topbar">
+    <h2>Филиалы</h2>
+    <a class="btn" href="{% url 'clinic:branch_add' %}">Добавить филиал</a>
+  </div>
+  <form method="get" class="search">
+    <input type="text" name="q" placeholder="Поиск филиала..." value="{{ request.GET.q }}">
+    <button class="btn" type="submit">Поиск</button>
+  </form>
+  <ul>
+    {% for b in object_list %}
+      <li><a href="{{ b.get_absolute_url }}">{{ b.name }}</a> — {{ b.address }} (<a href="{% url 'clinic:branch_edit' b.pk %}">ред</a>)</li>
+    {% empty %}<li>Нет филиалов</li>{% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "clinic/base.html" %}
+{% block content %}
+  <h2>Врач: {{ object.last_name }} {{ object.first_name }}</h2>
+  <p><strong>Специальность:</strong> {{ object.specialization }}</p>
+  <p><strong>Филиал:</strong> {{ object.branch }}</p>
+  <p><strong>Тел:</strong> {{ object.phone }}</p>
+  <p><strong>email:</strong> {{ object.email }}</p>
+  <p><strong>Услуги:</strong>
+    {% for s in object.services.all %} {{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %} — {% endfor %}
+  </p>
+  <a class="btn" href="{% url 'clinic:doctor_edit' object.pk %}">Редактировать</a>
+{% endblock %}

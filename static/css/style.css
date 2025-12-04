@@ -1,0 +1,210 @@
+/* Общий стиль страницы */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background: linear-gradient(120deg, #f0f2f5, #e4e9f0);
+    color: #333;
+    transition: background 0.5s ease;
+}
+
+/* Контейнер */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Боковая панель */
+.sidebar {
+    width: 220px;
+    background-color: #4b79a1;
+    padding: 20px;
+    color: #fff;
+    transition: width 0.3s ease;
+}
+
+.sidebar:hover {
+    width: 240px; /* плавное расширение при hover */
+}
+
+.sidebar h3 {
+    margin-top: 0;
+    font-size: 22px;
+    text-align: center;
+    transition: color 0.3s;
+}
+
+.sidebar .menu a {
+    display: block;
+    margin: 12px 0;
+    padding: 8px 12px;
+    border-radius: 5px;
+    background-color: rgba(255,255,255,0.1);
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.sidebar .menu a:hover {
+    background-color: rgba(255,255,255,0.3);
+    transform: translateX(5px); /* легкое смещение при наведении */
+}
+
+/* Контент */
+.content {
+    flex: 1;
+    padding: 25px;
+    transition: all 0.3s ease;
+}
+
+/* Топбар */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.topbar h1, .topbar h2 {
+    margin: 0;
+    color: #4b79a1;
+    transition: color 0.3s;
+}
+
+.topbar h1:hover, .topbar h2:hover {
+    color: #35516c;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    margin: 2px;
+    border-radius: 5px;
+    border: none;
+    background-color: #4b79a1;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    background-color: #35516c;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Таблицы */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+tr:hover {
+    background-color: #e4f0ff;
+    transform: scale(1.01);
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #4b79a1;
+    color: #fff;
+    transition: background-color 0.3s;
+}
+
+th:hover {
+    background-color: #35516c;
+}
+
+/* Поля поиска */
+.search input[type="text"] {
+    padding: 6px 10px;
+    width: 200px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    transition: all 0.3s;
+}
+
+.search input[type="text"]:focus {
+    border-color: #4b79a1;
+    box-shadow: 0 0 5px #4b79a1;
+}
+
+.search button {
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: none;
+    background-color: #4b79a1;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.search button:hover {
+    background-color: #35516c;
+    transform: scale(1.05);
+}
+
+/* Ссылки */
+a {
+    color: #4b79a1;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #35516c;
+}
+
+/* Форма логина */
+form {
+    background-color: #fff;
+    padding: 20px;
+    max-width: 400px;
+    margin: 30px auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+form button {
+    width: 100%;
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+form button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Анимация появления элементов */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.5s ease forwards;
+}

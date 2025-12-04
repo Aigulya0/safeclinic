@@ -1,0 +1,10 @@
+{% extends "clinic/base.html" %}
+{% block content %}
+  <h2>{{ object.last_name }} {{ object.first_name }}</h2>
+  <p><strong>Тел:</strong> {{ object.phone }}</p>
+  <p><strong>email:</strong> {{ object.email }}</p>
+  <p><strong>Дата рождения:</strong> {{ object.birth_date }}</p>
+  <p><strong>Филиал:</strong> {{ object.primary_branch }}</p>
+  <p><strong>Заметки:</strong> {{ object.notes }}</p>
+  <a class="btn" href="{% url 'clinic:patient_edit' object.pk %}">Редактировать</a>
+{% endblock %}

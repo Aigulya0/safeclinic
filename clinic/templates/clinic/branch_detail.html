@@ -1,0 +1,7 @@
+{% extends "clinic/base.html" %}
+{% block content %}
+  <h2>{{ object.name }}</h2>
+  <p>{{ object.address }}</p>
+  <p>{{ object.phone }}</p>
+  <a class="btn" href="{% url 'clinic:branch_edit' object.pk %}">Редактировать</a>
+{% endblock %}
